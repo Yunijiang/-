@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>班级智能助手 · 招生/选课/未来去向</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 左侧会话栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <span class="brand-logo">🎓</span>
+          <div class="brand-text">
+            <strong id="appName">班级智能助手</strong>
+            <small id="appSub">招生 · 选课 · 未来去向</small>
+          </div>
+        </div>
+        <button id="newChatBtn" class="new-chat" title="新建对话">＋</button>
+      </div>
+      <div class="search"><input id="searchInput" placeholder="搜索对话" /></div>
+      <div id="convList" class="conv-list"></div>
+      <div class="sidebar-foot">
+        <button class="foot-btn" id="openPersona">🧬 人格</button>
+        <button class="foot-btn" id="openMemory">🧠 记忆</button>
+        <button class="foot-btn" id="openSettings">⚙️ 设置</button>
+      </div>
+    </aside>
+
+    <!-- 右侧聊天区 -->
+    <main class="chat">
+      <header class="chat-head">
+        <div class="chat-title-wrap">
+          <span id="chatTitle" class="chat-title">新对话</span>
+          <span id="chatModel" class="chat-model"></span>
+        </div>
+        <div class="chat-actions">
+          <button id="renameBtn" class="icon-btn" title="重命名">✎</button>
+          <button id="deleteBtn" class="icon-btn" title="删除对话">🗑</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-emoji">💬</div>
+          <p>我是本班智能学长，关于<strong>招生、选课、未来去向</strong>都可以问我～</p>
+          <div class="suggest">
+            <button class="chip">今年招生流程和时间线是什么？</button>
+            <button class="chip">我该怎么选专业课？</button>
+            <button class="chip">毕业后有哪些去向？</button>
+            <button class="chip">成绩中等，适合考研还是就业？</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <textarea id="input" placeholder="给学长发消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button id="sendBtn" class="send-btn">发送</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-head"><h3>⚙️ 模型与接入设置</h3><button class="close" data-close>✕</button></div>
+      <div class="modal-body">
+        <label>模型供应商（内置预设）
+          <select id="setProvider"></select>
+        </label>
+        <label>API 地址（自定义时可改）
+          <input id="setBaseURL" placeholder="https://..." />
+        </label>
+        <label>API Key（仅保存在服务器，用户无需填写）
+          <input id="setApiKey" type="password" placeholder="sk-..." />
+        </label>
+        <label>模型名称
+          <input id="setModel" list="modelList" placeholder="模型名" />
+          <datalist id="modelList"></datalist>
+        </label>
+        <label>温度（0-1，越高越发散）
+          <input id="setTemp" type="number" step="0.1" min="0" max="1" />
+        </label>
+        <label class="inline">
+          <input id="setAutoMemory" type="checkbox" /> 开启自动长期记忆（对话后抽取关键信息）
+        </label>
+        <p class="hint">内置：OpenAI / DeepSeek / 通义千问 / Kimi / 智谱GLM / OpenRouter / Ollama / Anthropic / 自定义。选好供应商后只需填 API Key 即可。</p>
+        <p class="hint" id="adminHint"></p>
+      </div>
+      <div class="modal-foot"><button id="saveSettings" class="primary">保存</button></div>
+    </div>
+  </div>
+
+  <!-- 人格弹窗 -->
+  <div class="modal" id="personaModal">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3>🧬 人格设定（来自 ex-skill-master 6 层框架）</h3><button class="close" data-close>✕</button></div>
+      <div class="modal-body">
+        <p class="hint">基于 ex-skill-master 的「6 层人格 + 记忆 + 纠正」结构改造。修改后自动存档版本，可回滚。</p>
+        <textarea id="personaText" class="code-area"></textarea>
+      </div>
+      <div class="modal-foot">
+        <span id="personaVersions" class="versions"></span>
+        <button id="savePersona" class="primary">保存人格</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 记忆弹窗 -->
+  <div class="modal" id="memoryModal">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3>🧠 长期记忆 & 纠正规则</h3><button class="close" data-close>✕</button></div>
+      <div class="modal-body">
+        <h4>长期记忆（自动注入对话，学生画像）</h4>
+        <div id="memFacts" class="mem-list"></div>
+        <h4>纠正规则（最高优先级，bot 答错时记录）</h4>
+        <div id="memCorrections" class="mem-list"></div>
+      </div>
+      <div class="modal-foot"><button id="saveMemory" class="primary">保存记忆</button></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

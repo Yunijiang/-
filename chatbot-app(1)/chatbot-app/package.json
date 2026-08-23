@@ -1,0 +1,13 @@
+{
+  "name": "class-chatbot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "班级智能助手 — 微信风格 ChatGPT 式聊天机器人（招生/选课/未来去向），接入 ex-skill-master 人格框架",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

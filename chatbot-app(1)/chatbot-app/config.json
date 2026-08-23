@@ -1,0 +1,71 @@
+{
+  "appName": "班级智能助手",
+  "appSubtitle": "招生 · 选课 · 未来去向",
+  "port": 3000,
+  "models": {
+    "openai": {
+      "label": "OpenAI",
+      "baseURL": "https://api.openai.com/v1",
+      "backend": "openai",
+      "models": ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo", "o1-mini"],
+      "defaultModel": "gpt-4o-mini"
+    },
+    "deepseek": {
+      "label": "DeepSeek",
+      "baseURL": "https://api.deepseek.com/v1",
+      "backend": "openai",
+      "models": ["deepseek-chat", "deepseek-reasoner"],
+      "defaultModel": "deepseek-chat"
+    },
+    "qwen": {
+      "label": "通义千问 Qwen",
+      "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "backend": "openai",
+      "models": ["qwen-plus", "qwen-max", "qwen-turbo", "qwen-long"],
+      "defaultModel": "qwen-plus"
+    },
+    "moonshot": {
+      "label": "Kimi (Moonshot)",
+      "baseURL": "https://api.moonshot.cn/v1",
+      "backend": "openai",
+      "models": ["moonshot-v1-8k", "moonshot-v1-32k", "moonshot-v1-128k"],
+      "defaultModel": "moonshot-v1-8k"
+    },
+    "zhipu": {
+      "label": "智谱 GLM",
+      "baseURL": "https://open.bigmodel.cn/api/paas/v4",
+      "backend": "openai",
+      "models": ["glm-4-plus", "glm-4-air", "glm-4-flash"],
+      "defaultModel": "glm-4-air"
+    },
+    "openrouter": {
+      "label": "OpenRouter",
+      "baseURL": "https://openrouter.ai/api/v1",
+      "backend": "openai",
+      "models": ["openai/gpt-4o", "anthropic/claude-3.5-sonnet", "google/gemini-pro-1.5"],
+      "defaultModel": "openai/gpt-4o"
+    },
+    "ollama": {
+      "label": "Ollama (本地)",
+      "baseURL": "http://localhost:11434/v1",
+      "backend": "openai",
+      "models": ["llama3", "qwen2", "mistral"],
+      "defaultModel": "qwen2"
+    },
+    "anthropic": {
+      "label": "Anthropic Claude",
+      "baseURL": "https://api.anthropic.com/v1",
+      "backend": "anthropic",
+      "models": ["claude-3-5-sonnet-20241022", "claude-3-5-haiku-20241022", "claude-3-opus-20240229"],
+      "defaultModel": "claude-3-5-sonnet-20241022"
+    },
+    "custom": {
+      "label": "自定义 (OpenAI 兼容)",
+      "baseURL": "",
+      "backend": "openai",
+      "models": [],
+      "defaultModel": ""
+    }
+  },
+  "defaultProvider": "deepseek"
+}
